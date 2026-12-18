@@ -1,6 +1,6 @@
-# MamadGoli Server — نصب سرور VPN با یک دستور
+# MamadGoli Server v2.0.0 — سرور VPN با یک دستور + منوی مدیریت کامل
 
-نصب‌کننده سبک به سبک 3x-ui برای سرور لینوکس: با اجرای یک دستور، آخرین نسخه Xray-core روی سرور نصب می‌شود، کاربر اول ساخته می‌شود و لینک آماده `vless://` چاپ می‌شود؛ فقط کپی کنید داخل v2rayNG / Hiddify / NekoBox.
+نصب‌کننده و مدیر سبک به سبک 3x-ui برای سرور لینوکس: با اجرای یک دستور، Xray-core با پروتکل **VLESS + REALITY (Vision)** نصب می‌شود و بلافاصله **منوی مدیریت کامل** باز می‌شود — ساخت و حذف کاربر، نمایش لینک و QR، اطلاعات سرور، تست سرعت، ریست پسورد و آپدیت، همه با انتخاب عددی.
 
 بدون نیاز به دامنه — مناسب **همراه اول و ایرانسل**.
 
@@ -12,51 +12,87 @@ bash <(curl -Ls https://raw.githubusercontent.com/Hirad1222/mamadgoli-panel/main
 
 همین! بعد از نصب:
 
-- لینک کانفیگ `vless://` مستقیم نمایش داده می‌شود (و اگر `qrencode` نصب باشد QR هم چاپ می‌شود)
-- دستور مدیریت `mamadgoli` نصب می‌شود
+- **منوی مدیریت خودکار باز می‌شود**
+- لینک کانفیگ `vless://` نمایش داده می‌شود (QR هم اگر qrencode در دسترس باشد — و اگر نباشد خودکار نصب می‌شود)
+- دستورهای مدیریت `mamadgoli` و `mp` نصب می‌شوند
 - سرویس `mamadgoli-xray` اجرا و روی بوت تنظیم می‌شود
-- BBR فعال و پورت 443 در فایروال باز می‌شود
+- BBR فعال، پورت در فایروال باز می‌شود (اگر 443 اشغال باشد، پورت آزاد بعدی خودکار انتخاب می‌شود)
+- اطلاعات کامل سرور + نام کاربری و رمز عبور پنل چاپ می‌شود
 
-## مدیریت بعد از نصب
+## منوی مدیریت (بعد از نصب — با عدد انتخاب کنید)
+
+| عدد | ابزار |
+| --- | --- |
+| 1 | ساخت کاربر جدید |
+| 2 | حذف کاربر |
+| 3 | لیست کاربران |
+| 4 | نمایش کانفیگ‌ها + QR |
+| 5 | اطلاعات سرور: IP، پورت، SNI، وضعیت سرویس (دستور سریع: `mp`) |
+| 6 | نمایش نام کاربری و رمز عبور پنل |
+| 7 | ریست کردن رمز عبور پنل |
+| 8 | تست سرعت سرور (دانلود/آپلود/پینگ — ابزار خودکار نصب می‌شود) |
+| 9 | ریستارت سرویس |
+| 10 | وضعیت سرویس + آخرین لاگ‌ها |
+| 11 | آپدیت (خود اسکریپت از گیت‌هاب + Xray-core) |
+| 12 | حذف کامل |
+| 0 | خروج |
+
+## دستورهای سریع
 
 | دستور | کار |
 | --- | --- |
-| `mamadgoli add alireza` | ساخت کاربر جدید + نمایش لینک |
+| `mamadgoli` یا `mamadgoli menu` | منوی کامل |
+| `mp` | اطلاعات سرور در یک خط (IP، پورت، وضعیت) |
+| `mamadgoli add alireza` | ساخت کاربر + نمایش لینک |
 | `mamadgoli remove alireza` | حذف کاربر |
 | `mamadgoli list` | لیست کاربران |
-| `mamadgoli config` | نمایش همه لینک‌ها |
-| `mamadgoli menu` | منوی کامل |
-| `mamadgoli status` | وضعیت سرویس |
-| `mamadgoli update` | آپدیت Xray |
+| `mamadgoli config` | همه لینک‌ها + QR |
+| `mamadgoli creds` | نام کاربری و رمز عبور پنل |
+| `mamadgoli passreset` | ریست رمز عبور |
+| `mamadgoli speedtest` | تست سرعت |
+| `mamadgoli status` / `mamadgoli logs` | وضعیت / لاگ |
+| `mamadgoli update` | آپدیت اسکریپت + Xray |
 | `mamadgoli uninstall` | حذف کامل |
 
 فایل‌ها در `/etc/mamadgoli/` ذخیره می‌شوند (settings.json و users.tsv).
 
-## چطور لینک دانلود ساخته می‌شود؟
+## دانلود مستقیم فایل
 
-این اسکریپت روی گیت‌هاب هاست شده و لینک خام (raw) آن این است:
+لینک خام (raw) اسکریپت:
 
 ```
 https://raw.githubusercontent.com/Hirad1222/mamadgoli-panel/main/install.sh
 ```
 
-- اجرای مستقیم بدون ذخیره فایل: `bash <(curl -Ls URL)` — یعنی curl خروجی را مستقیم به bash می‌دهد
-- فقط دانلود: `curl -O https://raw.githubusercontent.com/Hirad1222/mamadgoli-panel/main/install.sh` یا `wget https://...`
+- اجرای مستقیم بدون ذخیره فایل: `bash <(curl -Ls URL)`
+- فقط دانلود: `curl -O https://raw.githubusercontent.com/Hirad1222/mamadgoli-panel/main/install.sh`
 - آینه CDN (اگر گیت‌هاب کند بود): `https://cdn.jsdelivr.net/gh/Hirad1222/mamadgoli-panel@main/install.sh`
 
 ## مشخصات فنی
 
-- Xray-core آخرین نسخه (دانلود از GitHub Releases، پشتیبانی amd64 / arm64 / armv7)
-- پروتکل: VLESS + REALITY (Vision) روی پورت 443
-- SNI پیش‌فرض: `www.microsoft.com` (قابل تغییر در `/etc/mamadgoli/settings.json`)
-- سرویس systemd با نام `mamadgoli-xray` + Restart=on-failure
-- هر کاربر UUID جداگانه در فایل `users.tsv`
-- جلوگیری از دسترسی به IP های خصوصی (routing rule)
+- Xray-core آخرین نسخه (دانلود خودکار از GitHub Releases؛ amd64 / arm64 / armv7)
+- پروتکل: VLESS + REALITY (Vision) — انتخاب خودکار پورت: 443، و اگر اشغال بود 2053/2083/2087/2096
+- SNI پیش‌فرض: `www.microsoft.com` (قابل تغییر در settings.json)
+- اعتبارنامه پنل (adminUser/adminPass) در settings.json — با گزینه 6 نمایش و با گزینه 7 ریست می‌شود
+- دانلود خودکار هر ابزار لازم (curl، unzip، openssl، python3، qrencode، speedtest-cli)
+- سرویس systemd با Restart=on-failure + جلوگیری از دسترسی به IPهای خصوصی
 
 ## نکته برای همراه اول / ایرانسل
 
-کانفیگ REALITY روی شبکه موبایل ایران بدون دامنه و بدون CDN کار می‌کند. اگر سرعت یا پایداری پایین بود:
+کانفیگ REALITY بدون دامنه و بدون CDN روی شبکه موبایل ایران کار می‌کند (نه مشکل پینگ -1 دارد نه نیاز به IP پاک). اگر سرعت یا پایداری پایین بود:
 
 1. SNI را عوض کنید — در `/etc/mamadgoli/settings.json` مقدار `dest` را مثلاً `www.samsung.com:443` بگذارید و بعد `mamadgoli restart` بزنید (لینک‌ها با `mamadgoli config` دوباره ساخته می‌شوند)
-2. مطمئن شوید پورت 443 در Security Group هاست هم باز است
+2. مطمئن شوید پورت انتخاب‌شده در Security Group هاست هم باز است (`mp` پورت را نشان می‌دهد)
 3. اگر IP سرور بلاک شد، IP جدید بگیرید و `mamadgoli menu` بزنید (IP خودکار آپدیت می‌شود)
+4. در v2rayNG برای تست واقعی از «تست تأخیر واقعی» استفاده کنید (آدرس تست: `https://cp.cloudflare.com/generate_204`)
+
+## تغییرات ۲.۰.۰
+
+- منوی مدیریت کامل با ۱۲ ابزار انتخاب عددی — بعد از نصب خودکار باز می‌شود
+- ابزار `mp`: نمایش سریع IP، پورت و وضعیت سرور
+- نمایش و ریست کردن نام کاربری/رمز عبور پنل
+- تست سرعت سرور با نصب خودکار ابزار
+- انتخاب خودکار پورت آزاد (اگر 443 اشغال باشد)
+- آپدیت خود اسکریپت از گیت‌هاب (`mamadgoli update`)
+- نصب خودکار qrencode برای QR داخل ترمینال
+- رفع باگ‌ها: پورت سخت‌کدنوشته در کانفیگ Xray، تشخیص کاربر تکراری مستقل از grep -P، اصلاح پیش‌آمبول iptables، تولید UUID پایدارتر، اجرای غیر-روت با مسیر سفارشی (MG_ALLOW_NON_ROOT)
